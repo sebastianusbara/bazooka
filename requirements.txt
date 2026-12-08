@@ -1,0 +1,4 @@
+httpx>=0.27
+PyYAML>=6.0
+python-dotenv>=1.0
+solders>=0.21          # wajib untuk LIVE mode (signing Solana tx)

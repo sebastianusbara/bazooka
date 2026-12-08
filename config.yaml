@@ -1,0 +1,83 @@
+# ============================================================
+# Bazooka config. Semua ambang ini CONTOH, wajib kamu kalibrasi
+# lewat paper trading + backtest. Tidak ada yang dikasih bawaan "aman".
+# ============================================================
+
+mode: paper                 # paper | live   (live butuh env BAZOOKA_LIVE=YES + --live)
+live_confirm_env: BAZOOKA_LIVE
+
+loop_seconds: 20            # tiap berapa detik scan
+max_candidates_per_loop: 10
+discovery_recent_limit: 40  # ambil N token baru dari Jupiter (0 = mati, cuma watchlist)
+paper_start_sol: 1.0        # modal paper trading
+paper_fee_pct: 0.3          # fee per swap paper (pump.fun ~0.25, raydium ~0.3 + platform)
+probe_sol: 0.01             # ukuran probe quote utk price-impact & honeypot check
+
+watchlist: []               # mint yang selalu dicek, mis: ["MintAddress1", ...]
+
+# RPC mainnet (boleh override env BAZOOKA_RPC_URL)
+rpc_url: https://api.mainnet-beta.solana.com
+jupiter_base: https://lite-api.jup.ag
+
+# ---- FILTER RISIKO (hard) ----
+filters:
+  min_liquidity_usd: 1000   # tolak kalau likuiditas < $1k
+  min_mcap_usd: 5000        # tolak kalau market cap < $5k
+  min_age_minutes: 30
+  max_top10_pct: 25
+  max_dev_mints: 10           # tolak kalau dev sudah bikin > N token (serial spammer)
+  min_holders: 50
+  min_organic_score: 20
+  max_price_impact_pct: 5
+  max_roundtrip_loss_pct: 10
+  max_lp_unlocked_pct: 50     # butuh LP locked/burned >= 50%
+  require_mint_revoked: true
+  require_freeze_revoked: true
+  reject_token_2022_transfer_fee: true
+  reject_permanent_delegate: true
+  reject_non_transferable: true
+  reject_unknown: true        # data penting yang hilang → reject
+  allowed_launchpads: []      # kosong = semua; mis ["pump.fun"]
+  blocked_mints: []
+
+# ---- SCORING ----
+score:
+  buy_threshold: 65
+  weights:
+    liquidity: 1.0
+    organic: 1.2
+    holders: 0.7
+    holder_growth: 0.8
+    buy_pressure: 1.0
+    momentum: 1.0
+    safety: 1.3
+    age: 0.5
+
+# ---- RISK / POSITION SIZING ----
+risk:
+  max_trade_sol: 0.05          # maks SOL per trade
+  risk_pct_of_wallet: 0.01     # 1% wallet per trade
+  max_open_positions: 3
+  daily_loss_limit_pct: 10     # kena → stop beli 24h
+  max_pool_share: 0.005        # posisi <= 0.5% likuiditas pool
+  min_trade_sol: 0.005
+  slippage_bps: 150            # 1.5%
+  stop_loss_pct: 18
+  tp1_pct: 50
+  tp1_fraction: 0.33
+  tp2_pct: 100
+  tp2_fraction: 0.33
+  trailing_pct: 25
+  max_hold_minutes: 60
+  liquidity_drop_pct: 30
+  max_priority_fee_lamports: 2000000
+
+# ---- LLM ANALYST (hanya boleh veto, tidak bisa memaksa beli) ----
+llm:
+  enabled: true
+  base_url: https://api.deepseek.com/v1
+  model: deepseek-chat
+  timeout: 30
+  veto_confidence: 0.6
+  temperature: 0
+  # api_key diambil dari env (BAZOOKA_LLM_API_KEY / DEEPSEEK_API_KEY / OPENROUTER_API_KEY), JANGAN taruh di sini

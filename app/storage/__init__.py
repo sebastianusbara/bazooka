@@ -1,0 +1,1 @@
+"""Penyimpanan state SQLite."""
