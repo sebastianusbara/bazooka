@@ -83,3 +83,7 @@ class JupiterSwap:
 
     def token_balance_raw(self, mint: str) -> tuple[int, int]:
         return self.rpc.get_token_balance_raw(self.pubkey, mint)
+
+    def token_balances(self) -> dict[str, tuple[int, int]]:
+        """Semua token di wallet (untuk rekonsiliasi start live)."""
+        return self.rpc.get_token_balances(self.pubkey)

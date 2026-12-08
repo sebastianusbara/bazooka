@@ -42,6 +42,30 @@ def daily_loss_ok(realized_pnl_today_usd: float, equity_usd: float, limit_pct: f
     return loss_pct < limit_pct
 
 
+# reason exit yang memicu cooldown mint (bukan exit karena profit)
+COOLDOWN_REASONS = ("stop_loss", "time_stop", "liquidity_drop", "stale_price")
+
+
+def can_open_new(
+    open_count: int,
+    entries_today: int,
+    consecutive_losses: int,
+    risk: RiskConfig,
+) -> tuple[bool, str]:
+    """Gate entry: kapasitas, kuota harian, dan loss beruntun.
+
+    Ambang 0 di config berarti "tidak dibatasi", jadi config lama tetap jalan
+    seperti sebelumnya. Return (boleh_beli, alasan_ditolak).
+    """
+    if open_count >= risk.max_open_positions:
+        return False, f"max open positions ({risk.max_open_positions})"
+    if risk.max_entries_per_day > 0 and entries_today >= risk.max_entries_per_day:
+        return False, f"kuota entry harian ({risk.max_entries_per_day}) habis"
+    if risk.max_consecutive_losses > 0 and consecutive_losses >= risk.max_consecutive_losses:
+        return False, f"{consecutive_losses}x loss beruntun (limit {risk.max_consecutive_losses})"
+    return True, ""
+
+
 # ---------- exit logic (dipakai engine untuk posisi terbuka) ----------
 
 def check_exit(pos: Position, price_now: float, liquidity_now: Optional[float], risk: RiskConfig) -> list[tuple[str, float]]:
@@ -64,14 +88,16 @@ def check_exit(pos: Position, price_now: float, liquidity_now: Optional[float], 
             actions.append(("liquidity_drop", 1.0))
             return actions
 
-    # time stop
+    # time stop: keluar kalau sudah lewat batas waktu DAN belum menunjukkan profit.
+    # Winner di atas time_stop_min_profit_pct dibiarkan jalan (biar ekor kanan tidak terpotong).
     age_min = 0.0
     if pos.opened_at is not None:
         from ..models import utcnow
         age_min = (utcnow() - pos.opened_at).total_seconds() / 60.0
     if age_min >= risk.max_hold_minutes and not pos.tp1_done:
-        actions.append(("time_stop", 1.0))
-        return actions
+        if pnl_pct < risk.time_stop_min_profit_pct:
+            actions.append(("time_stop", 1.0))
+            return actions
 
     # take profit berlapis
     if not pos.tp1_done and pnl_pct >= risk.tp1_pct:

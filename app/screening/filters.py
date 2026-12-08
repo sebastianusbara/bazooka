@@ -77,12 +77,13 @@ def apply_filters(snap: TokenSnapshot, cfg: FilterConfig, roundtrip_loss_pct=Non
     liq_ok = snap.liquidity_usd >= cfg.min_liquidity_usd
     add("min_liquidity", liq_ok, f"likuiditas ${snap.liquidity_usd:,.0f} < ${cfg.min_liquidity_usd:,.0f}" if not liq_ok else "ok")
 
-    # umur
-    age = snap.age_minutes
-    if age is None:
-        add("min_age", not cfg.reject_unknown, "umur token tidak diketahui")
-    else:
-        add("min_age", age >= cfg.min_age_minutes, f"umur {age:.0f}m < {cfg.min_age_minutes:.0f}m" if age < cfg.min_age_minutes else "ok")
+    # umur (min_age_minutes <= 0 = filter umur dimatikan)
+    if cfg.min_age_minutes > 0:
+        age = snap.age_minutes
+        if age is None:
+            add("min_age", not cfg.reject_unknown, "umur token tidak diketahui")
+        else:
+            add("min_age", age >= cfg.min_age_minutes, f"umur {age:.0f}m < {cfg.min_age_minutes:.0f}m" if age < cfg.min_age_minutes else "ok")
 
     # holder concentration
     if snap.top10_pct is None:
@@ -94,8 +95,8 @@ def apply_filters(snap: TokenSnapshot, cfg: FilterConfig, roundtrip_loss_pct=Non
     if snap.holder_count is not None:
         add("min_holders", snap.holder_count >= cfg.min_holders, f"holders {snap.holder_count} < {cfg.min_holders}" if snap.holder_count < cfg.min_holders else "ok")
 
-    # riwayat dev (serial spammer)
-    if snap.dev_mints is not None:
+    # riwayat dev (serial spammer); max_dev_mints <= 0 = filter dimatikan
+    if cfg.max_dev_mints > 0 and snap.dev_mints is not None:
         add("dev_history", snap.dev_mints <= cfg.max_dev_mints, f"dev sudah bikin {snap.dev_mints} token (> {cfg.max_dev_mints})" if snap.dev_mints > cfg.max_dev_mints else "ok", severity="hard")
 
     # organic score

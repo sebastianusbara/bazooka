@@ -6,7 +6,8 @@
 mode: paper                 # paper | live   (live butuh env BAZOOKA_LIVE=YES + --live)
 live_confirm_env: BAZOOKA_LIVE
 
-loop_seconds: 20            # tiap berapa detik scan
+loop_seconds: 20            # tiap berapa detik cek exit posisi (stop/TP/trailing)
+scan_interval_seconds: 60   # scan kandidat baru tiap N detik (0 = tiap loop; exit tetap tiap loop)
 max_candidates_per_loop: 10
 discovery_recent_limit: 40  # ambil N token baru dari Jupiter (0 = mati, cuma watchlist)
 paper_start_sol: 1.0        # modal paper trading
@@ -23,11 +24,11 @@ jupiter_base: https://lite-api.jup.ag
 filters:
   min_liquidity_usd: 1000   # tolak kalau likuiditas < $1k
   min_mcap_usd: 5000        # tolak kalau market cap < $5k
-  min_age_minutes: 30
-  max_top10_pct: 25
-  max_dev_mints: 10           # tolak kalau dev sudah bikin > N token (serial spammer)
-  min_holders: 50
-  min_organic_score: 20
+  min_age_minutes: 0         # 0 = tanpa batas umur minimum
+  max_top10_pct: 35          # SEMENTARA dilonggarkan (live example tetap 25)
+  max_dev_mints: 0           # SEMENTARA nonaktif (0 = filter dimatikan)
+  min_holders: 10          # SEMENTARA dilonggarkan (live example tetap 50)
+  min_organic_score: 0     # SEMENTARA nonaktif (token baru); live example tetap 20
   max_price_impact_pct: 5
   max_roundtrip_loss_pct: 10
   max_lp_unlocked_pct: 50     # butuh LP locked/burned >= 50%
@@ -42,7 +43,7 @@ filters:
 
 # ---- SCORING ----
 score:
-  buy_threshold: 65
+  buy_threshold: 32
   weights:
     liquidity: 1.0
     organic: 1.2
@@ -54,22 +55,32 @@ score:
     age: 0.5
 
 # ---- RISK / POSITION SIZING ----
+# Playbook ini hasil audit wallet on-chain 63 hari / 1.016 round trip:
+#   - hold >5 menit = -45,9 SOL; hold <5 menit = +4,2 SOL
+#   - SL -25% mengubah -41,7 SOL jadi +6,3 SOL (bahkan SL -50% masih +21 SOL)
+#   - TP fixed memotong winner dan memperburuk hasil -> biarkan ekor kanan jalan
 risk:
-  max_trade_sol: 0.05          # maks SOL per trade
-  risk_pct_of_wallet: 0.01     # 1% wallet per trade
-  max_open_positions: 3
-  daily_loss_limit_pct: 10     # kena → stop beli 24h
+  max_trade_sol: 1.0           # maks SOL per trade (turunkan kalau modal kecil)
+  risk_pct_of_wallet: 0.015    # 1.5% wallet per trade
+  max_open_positions: 2        # fokus, jangan spray
+  max_entries_per_day: 12      # kuota entry/hari (UTC); 0 = tanpa batas
+  max_consecutive_losses: 3    # 3x rugi beruntun sehari -> berhenti beli hari itu
+  daily_loss_limit_pct: 5      # kena -> stop beli 24 jam
+  cooldown_after_loss_minutes: 1440   # mint kena stop di-skip 24 jam (re-entry = 12% win)
   max_pool_share: 0.005        # posisi <= 0.5% likuiditas pool
   min_trade_sol: 0.005
   slippage_bps: 150            # 1.5%
-  stop_loss_pct: 18
-  tp1_pct: 50
-  tp1_fraction: 0.33
-  tp2_pct: 100
-  tp2_fraction: 0.33
-  trailing_pct: 25
-  max_hold_minutes: 60
-  liquidity_drop_pct: 30
+  stop_loss_pct: 20            # potong cepat, jangan tunggu -50%
+  tp1_pct: 100                 # jual 30% di +100% (kunci modal)
+  tp1_fraction: 0.30
+  tp2_pct: 300                 # jual 30% lagi di +300%
+  tp2_fraction: 0.30
+  trailing_pct: 30             # sisa 40% ditrail 30% dari puncak
+  max_hold_minutes: 5          # time stop 5 menit
+  time_stop_min_profit_pct: 10 # ...tapi hanya kalau profit masih < +10%
+  liquidity_drop_pct: 25
+  sell_on_bonded: false        # true = jual sisa posisi saat token graduated/bonded ke AMM
+  stale_price_exit_minutes: 30 # harga hilang total > N menit → paksa exit (0 = mati)
   max_priority_fee_lamports: 2000000
 
 # ---- LLM ANALYST (hanya boleh veto, tidak bisa memaksa beli) ----

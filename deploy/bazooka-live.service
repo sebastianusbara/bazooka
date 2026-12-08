@@ -1,0 +1,49 @@
+# Unit systemd untuk Bazooka LIVE di VPS.
+#
+# Pasang:
+#   sudo useradd --system --home /opt/bazooka --shell /usr/sbin/nologin bazooka
+#   sudo chown -R bazooka:bazooka /opt/bazooka
+#   sudo chmod 600 /opt/bazooka/.env
+#   sudo cp deploy/bazooka-live.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now bazooka-live
+#
+# Log:
+#   journalctl -u bazooka-live -f
+#
+# Stop:
+#   sudo systemctl stop bazooka-live
+#   .venv/bin/python -m app kill          # freeze kalau proses masih jalan
+#   .venv/bin/python -m app panic --live  # emergency close semua posisi
+#
+# Ganti User/WorkingDirectory sesuai VPS. File ini TIDAK berisi secret;
+# secret dibaca dari /opt/bazooka/.env.
+
+[Unit]
+Description=Bazooka live memecoin agent (Solana mainnet)
+After=network-online.target
+Wants=network-online.target
+StartLimitIntervalSec=300
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=bazooka
+Group=bazooka
+WorkingDirectory=/opt/bazooka
+EnvironmentFile=/opt/bazooka/.env
+Environment=BAZOOKA_MODE=live
+Environment=BAZOOKA_LIVE=YES
+Environment=BAZOOKA_LIVE_CONFIRM=YES
+Environment=BAZOOKA_CONFIG=/opt/bazooka/config.live.yaml
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/bazooka/scripts/run-live.sh --yes
+Restart=on-failure
+RestartSec=10
+KillSignal=SIGINT
+TimeoutStopSec=45
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

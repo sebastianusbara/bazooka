@@ -247,6 +247,7 @@ class Position:
     opened_at: Optional[datetime] = None
     high_water_usd: float = 0.0
     entry_liquidity_usd: float = 0.0
+    stale_since: Optional[datetime] = None   # sejak kapan harga tidak tersedia
     tp1_done: bool = False
     tp2_done: bool = False
     status: str = "open"        # open | closed

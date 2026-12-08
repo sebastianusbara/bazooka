@@ -41,7 +41,7 @@ def _env(key: str, default: Optional[str] = None) -> Optional[str]:
 class FilterConfig:
     min_liquidity_usd: float = 30000.0
     min_mcap_usd: float = 5000.0        # tolak kalau market cap < ini (0 = mati)
-    min_age_minutes: float = 30.0
+    min_age_minutes: float = 0.0        # 0 = tanpa batas umur minimum
     max_top10_pct: float = 25.0
     max_dev_mints: int = 10
     min_holders: int = 50
@@ -69,7 +69,7 @@ class FilterConfig:
 
 @dataclass
 class ScoreConfig:
-    buy_threshold: float = 65.0
+    buy_threshold: float = 32.0
     weights: dict[str, float] = field(
         default_factory=lambda: {
             "liquidity": 1.0,
@@ -89,7 +89,10 @@ class RiskConfig:
     max_trade_sol: float = 0.05
     risk_pct_of_wallet: float = 0.01        # 1% wallet per trade
     max_open_positions: int = 3
+    max_entries_per_day: int = 0            # 0 = tanpa batas; kuota entry BUY per hari (UTC)
+    max_consecutive_losses: int = 0         # 0 = mati; N loss beruntun sehari → stop beli
     daily_loss_limit_pct: float = 10.0
+    cooldown_after_loss_minutes: int = 0    # mint kena stop → skip selama N menit (0 = mati)
     max_pool_share: float = 0.005           # posisi <= 0.5% likuiditas pool
     min_trade_sol: float = 0.005
     slippage_bps: int = 150
@@ -100,8 +103,14 @@ class RiskConfig:
     tp2_fraction: float = 0.33
     trailing_pct: float = 25.0
     max_hold_minutes: int = 60
+    # time stop hanya jalan kalau profit masih di bawah ini (%).
+    # 0 = hanya posisi yang tidak profit; naikkan supaya winner dibiarkan jalan.
+    time_stop_min_profit_pct: float = 0.0
     liquidity_drop_pct: float = 30.0
     sell_on_bonded: bool = False    # jual sisa posisi saat token graduated/bonded ke AMM
+    # harga hilang dari price feed: setelah N menit, paksa exit (0 = mati).
+    # Mencegah posisi nyangkut selamanya dan memakan slot max_open_positions.
+    stale_price_exit_minutes: int = 0
     max_priority_fee_lamports: int = 2_000_000
 
 
@@ -120,7 +129,10 @@ class LlmConfig:
 class AppConfig:
     mode: str = "paper"                     # paper | live
     live_confirm_env: str = "BAZOOKA_LIVE"
-    loop_seconds: int = 20
+    loop_seconds: int = 20                  # irama cek exit posisi
+    # scan kandidat baru tiap N detik; 0 = tiap loop (perilaku lama).
+    # Exit tetap dicek tiap loop_seconds supaya stop loss tidak ikut melambat.
+    scan_interval_seconds: int = 0
     max_candidates_per_loop: int = 10
     discovery_recent_limit: int = 40
     watchlist: list[str] = field(default_factory=list)

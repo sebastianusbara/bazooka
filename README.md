@@ -84,9 +84,21 @@ Jupiter **bukan wallet**; agent menandatangani transaksi pakai keypair kamu.
 # satu siklus saja
 .venv/bin/python -m app run --once
 
-# 3) LIVE MAINNET — WAJIB kedua-duanya:
-BAZOOKA_LIVE=YES BAZOOKA_PRIVATE_KEY=... BAZOOKA_RPC_URL=... \
-  .venv/bin/python -m app run --live
+# paper test dengan durasi: data real, saldo virtual, DB sesi terpisah
+.venv/bin/python -m app paper --minutes 60 --sol 1
+# output akhir: cash/equity, BUY/SELL, win rate, posisi terbuka
+# (tidak pernah live; saldo virtual selalu mulai dari --sol)
+
+# 3) LIVE MAINNET (production) — pakai wrapper dengan gate
+cp config.live.example.yaml config.live.yaml   # review risk.* dulu
+scripts/run-live.sh --yes --check              # preflight, TIDAK trading
+scripts/run-live.sh --yes                      # MULAI LIVE
+# VPS: sudo cp deploy/bazooka-live.service /etc/systemd/system/
+
+# alternatif manual (setelah config.live.yaml & env siap):
+BAZOOKA_LIVE=YES .venv/bin/python -m app --config config.live.yaml run --live
+# alias CLI (wrapper yang sama): .venv/bin/python -m app --config config.live.yaml live
+# preflight saja               : .venv/bin/python -m app --config config.live.yaml live --check
 # (tanpa BAZOOKA_LIVE=YES, --live otomatis jatuh ke PAPER)
 
 # info wallet
@@ -97,10 +109,23 @@ BAZOOKA_LIVE=YES BAZOOKA_PRIVATE_KEY=... BAZOOKA_RPC_URL=... \
 .venv/bin/python -m app report
 
 # KILL SWITCH
-.venv/bin/python -m app kill        # bikin file STOP → bot berhenti total
+.venv/bin/python -m app kill        # bikin file STOP → bot berhenti (posisi TIDAK dijual)
 .venv/bin/python -m app kill --off  # aktifkan lagi
 # atau manual:  touch STOP
+
+# EMERGENCY: jual semua posisi sekarang (bypass STOP)
+.venv/bin/python -m app panic
+BAZOOKA_LIVE=YES .venv/bin/python -m app --config config.live.yaml panic --live
 ```
+
+`run` memisahkan dua irama: **exit posisi** tiap `loop_seconds` (stop loss,
+TP, trailing, stale price) dan **scan/beli** tiap `scan_interval_seconds`
+(di `config.yaml`: 60 detik; `0` = tiap loop). Jadi scan yang lambat/LLM
+tidak menunda stop loss.
+
+Untuk menyalakan live dengan modal kecil, ikuti
+[`docs/live-checklist.md`](docs/live-checklist.md) — termasuk rekonsiliasi
+wallet saat start, batas ukuran trade, dan prosedur panic.
 
 ### 24/7 di VPS
 Jalankan dengan `systemd`, `pm2`, atau `docker`. **Laptop yang tidur ≠ 24/7.**
@@ -119,12 +144,43 @@ RestartSec=5
 
 ## Kalibrasi
 
-Ambang di `config.yaml`. **Jangan langsung live.** Urutan disarankan:
+Ambang di `config.yaml`. **Jangan langsung live.** Urutan disarankan
+(checklist lengkap: [`docs/live-checklist.md`](docs/live-checklist.md)):
 
 1. **Paper trading 2–4 minggu**, nilai win-rate & expectancy.
 2. **Simulasi roundtrip/honeypot** (`check_roundtrip`).
 3. **Mainnet modal kecil** (`max_trade_sol` kecil, `max_open_positions` kecil).
 4. Pantau: slippage nyata vs estimasi, priority fee, latency, RPC failure.
+
+---
+
+## Playbook disiplin (built-in)
+
+Ambang di `config.yaml` mengikuti audit on-chain 1.016 round trip (63 hari):
+trade yang ditutup **<5 menit** profit, yang ditahan **>5 menit** menghabiskan
+80% kerugian. Karena itu aturan exit sekarang dipaksa oleh kode, bukan mood:
+
+| Aturan | Config | Efek |
+|---|---|---|
+| Stop loss keras | `stop_loss_pct: 20` | audit: SL −25% mengubah −41,7 SOL jadi +6,3 SOL |
+| Time stop 5 menit | `max_hold_minutes: 5` + `time_stop_min_profit_pct: 10` | keluar kalau belum +10% dalam 5 menit |
+| Jangan potong winner | `tp1_pct: 100`, `tp2_pct: 300`, `trailing_pct: 30` | TP fixed (+30/50%) justru memperburuk −22 SOL |
+| Fokus | `max_open_positions: 2` | hindari spray & pray |
+| Kuota harian | `max_entries_per_day: 12` | batasi overtrade (sekarang 18,8 trade/hari) |
+| Rem loss beruntun | `max_consecutive_losses: 3` | 3x rugi sehari → berhenti beli hari itu |
+| Anti revenge trade | `cooldown_after_loss_minutes: 1440` | beli ulang token yang kena stop cuma menang 12% |
+
+Detail mekanisme:
+
+- `check_exit()` urut: **stop loss → likuiditas turun → time stop → TP1/TP2 → trailing**.
+  Time stop hanya menembak kalau `pnl < time_stop_min_profit_pct`, jadi posisi
+  yang sudah hijau dibiarkan jalan sampai kena trailing.
+- Gate entry (`can_open_new`) dicek **sebelum** discovery dan **sebelum tiap buy**,
+  pakai hitungan dari DB: posisi terbuka, BUY hari ini, dan streak loss hari ini.
+- Mint yang kena `stop_loss` / `time_stop` / `liquidity_drop` masuk tabel
+  `mint_cooldowns` dan di-skip sampai cooldown habis. Exit karena TP tidak
+  memicu cooldown.
+- Semua ambang `0` = tidak dibatasi, jadi config lama tetap kompatibel.
 
 ---
 
@@ -154,7 +210,11 @@ bazooka/
     execution/           # wallet.py, rpc.py, jupiter_swap.py
     storage/             # db.py (SQLite)
   tests/
+  docs/live-checklist.md
+  scripts/run-live.sh
+  deploy/bazooka-live.service
   config.yaml
+  config.live.example.yaml
   .env.example
 ```
 

@@ -1,0 +1,50 @@
+12:54:55 INFO bazooka.engine: Bazooka jalan mode=paper. Kill switch: bikin file /Users/karinaastriandhita/Documents/Default Project/bazooka/STOP untuk stop.
+12:54:58 INFO bazooka.engine: [SKIP] Chigga score=20 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] market cap tidak diketahui | [min_liquidity] likuiditas $125 < $1,000
+12:54:59 INFO bazooka.engine: [SKIP] PandaWang score=24 [min_mcap] mcap $1,694 < $5,000 | [top10_concentration] top10 100.0% > 25.0% | [min_holders] holders 3 < 50
+12:55:01 INFO bazooka.engine: [SKIP] FOMO score=25 [launchpad_not_excluded] launchpad='met-dbc' dikecualikan | [min_liquidity] likuiditas $493 < $1,000 | [min_holders] holders 8 < 50
+12:55:06 INFO bazooka.engine: [SKIP] Callout score=29 [min_holders] holders 18 < 50
+12:55:10 INFO bazooka.engine: [SKIP] WGBC score=10 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $1,098 < $5,000 | [top10_concentration] top10 50.4% > 25.0%
+12:55:12 INFO bazooka.engine: [SKIP] $AURA score=7 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $509 < $5,000 | [min_liquidity] likuiditas $942 < $1,000
+12:55:13 INFO bazooka.engine: [SKIP] SPARK score=30 [min_mcap] mcap $1,701 < $5,000 | [min_holders] holders 3 < 50
+12:55:15 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=BM7n3nHmNfvKcy4h1A8ueXrg8aKT9td9Kn2Z6HFWpump&outputMint=So11111111111111111111111111111111111111112&amount=1707136921991&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:55:15 INFO bazooka.engine: [SKIP] INU score=7 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $348 < $5,000 | [min_liquidity] likuiditas $372 < $1,000
+12:55:17 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=FDdQBJyBciL8y6fDfzUAzzECUR6zJycpXadJwbc9pump&outputMint=So11111111111111111111111111111111111111112&amount=150946672626&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:55:17 INFO bazooka.engine: [SKIP] zazu score=20 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $4,065 < $5,000 | [top10_concentration] top10 51.8% > 25.0%
+12:55:18 INFO bazooka.engine: [SKIP] ALM score=17 [min_mcap] mcap $1,716 < $5,000 | [min_holders] holders 1 < 50
+12:55:18 INFO bazooka.engine: loop: {'scanned': 10, 'bought': 0, 'sold': 0, 'kill_switch': False}
+12:55:38 INFO bazooka.engine: exit-loop: {'scanned': 0, 'bought': 0, 'sold': 0, 'kill_switch': False} (scan berikutnya ~39s)
+12:55:59 INFO bazooka.engine: exit-loop: {'scanned': 0, 'bought': 0, 'sold': 0, 'kill_switch': False} (scan berikutnya ~19s)
+12:56:21 INFO bazooka.engine: [SKIP] thecatoshi score=21 [min_mcap] mcap $1,681 < $5,000 | [min_liquidity] likuiditas $5 < $1,000 | [top10_concentration] top10 100.0% > 25.0%
+12:56:23 INFO bazooka.engine: [SKIP] OTTER score=14 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $3,664 < $5,000 | [top10_concentration] top10 66.8% > 25.0%
+12:56:24 INFO bazooka.engine: [SKIP] STOP score=22 [min_mcap] mcap $1,744 < $5,000 | [min_holders] holders 4 < 50
+12:56:30 INFO bazooka.engine: [SKIP] SIDEYE score=8 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $683 < $5,000 | [min_liquidity] likuiditas $563 < $1,000
+12:56:32 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=8vRMQhLgcWaFTjdN5ighw1J1RdnoWHdBS9671xrRpump&outputMint=So11111111111111111111111111111111111111112&amount=526188067852&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:56:32 INFO bazooka.engine: [SKIP] INUX score=7 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $1,151 < $5,000 | [top10_concentration] top10 50.9% > 25.0%
+12:56:34 INFO bazooka.engine: [SKIP] SATINU score=17 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $1,923 < $5,000 | [top10_concentration] top10 50.1% > 25.0%
+12:56:35 INFO bazooka.engine: [SKIP] eqw score=16 [min_mcap] mcap $1,682 < $5,000 | [top10_concentration] top10 100.0% > 25.0% | [min_holders] holders 2 < 50
+12:56:37 INFO bazooka.engine: [SKIP] Poppy score=27 [launchpad_not_excluded] launchpad='met-dbc' dikecualikan | [min_liquidity] likuiditas $861 < $1,000 | [min_holders] holders 8 < 50
+12:56:40 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=8UqdnUKYPf1ef5k3goWXtFhkVDiurhXMKKikts1Zpump&outputMint=So11111111111111111111111111111111111111112&amount=178800930086&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:56:40 INFO bazooka.engine: [SKIP] zazu score=22 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $3,317 < $5,000 | [top10_concentration] top10 51.2% > 25.0%
+12:56:42 INFO bazooka.engine: [SKIP] 璇 score=18 [min_mcap] mcap $2,572 < $5,000 | [top10_concentration] top10 26.9% > 25.0% | [min_holders] holders 13 < 50
+12:56:42 INFO bazooka.engine: loop: {'scanned': 10, 'bought': 0, 'sold': 0, 'kill_switch': False}
+12:57:02 INFO bazooka.engine: exit-loop: {'scanned': 0, 'bought': 0, 'sold': 0, 'kill_switch': False} (scan berikutnya ~39s)
+12:57:07 INFO bazooka.engine: dihentikan (Ctrl-C).
+PAPER TEST — data real, saldo virtual, TANPA transaksi on-chain
+  mode      : paper (dipaksa; tidak mungkin live dari command ini)
+  saldo     : 1.0000 SOL
+  durasi    : 60.0 menit
+  db sesi   : /Users/karinaastriandhita/Documents/Default Project/bazooka/data/paper-20261208-055455.db
+  stop file : /Users/karinaastriandhita/Documents/Default Project/bazooka/STOP
+
+=== HASIL PAPER TEST ===
+cash            : 1.000000 SOL
+nilai posisi    : $0.00
+equity          : 59.93 USD (~1.000000 SOL)
+evaluasi        : 20 mint
+trade           : 0 BUY / 0 SELL
+posisi tertutup : 0 (win rate -, pnl $0.00)
+Catatan: paper memakai harga real, tetapi eksekusi & fee disimulasikan. Hasil 1 jam tidak membuktikan profitabilitas.

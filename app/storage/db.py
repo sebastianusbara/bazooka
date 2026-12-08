@@ -23,6 +23,7 @@ CREATE TABLE IF NOT EXISTS positions (
     opened_at TEXT,
     high_water_usd REAL,
     entry_liquidity_usd REAL,
+    stale_since TEXT,
     tp1_done INTEGER DEFAULT 0,
     tp2_done INTEGER DEFAULT 0,
     status TEXT DEFAULT 'open',
@@ -65,6 +66,14 @@ CREATE TABLE IF NOT EXISTS state (
     key TEXT PRIMARY KEY,
     value TEXT
 );
+
+CREATE TABLE IF NOT EXISTS mint_cooldowns (
+    mint TEXT NOT NULL,
+    mode TEXT NOT NULL,
+    until_ts TEXT NOT NULL,
+    reason TEXT,
+    PRIMARY KEY (mint, mode)
+);
 """
 
 
@@ -90,7 +99,14 @@ class DB:
         self.conn = sqlite3.connect(str(self.path))
         self.conn.row_factory = sqlite3.Row
         self.conn.executescript(SCHEMA)
+        self._migrate()
         self.conn.commit()
+
+    def _migrate(self):
+        """Tambah kolom baru ke DB lama tanpa menghapus data."""
+        cols = {r["name"] for r in self.conn.execute("PRAGMA table_info(positions)")}
+        if "stale_since" not in cols:
+            self.conn.execute("ALTER TABLE positions ADD COLUMN stale_since TEXT")
 
     def close(self):
         self.conn.close()
@@ -134,7 +150,7 @@ class DB:
         cur = self.conn.execute(
             """INSERT INTO positions(mint,symbol,mode,entry_price_usd,qty,orig_qty,decimals,cost_usd,cost_sol,
                opened_at,high_water_usd,entry_liquidity_usd,tp1_done,tp2_done,status,pnl_usd)
-               VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,'open',0)""",
+               VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,'open',0)""",
             (
                 pos.mint, pos.symbol, pos.mode, pos.entry_price_usd, pos.qty, pos.orig_qty, pos.decimals,
                 pos.cost_usd, pos.cost_sol, _iso(pos.opened_at), pos.high_water_usd, pos.entry_liquidity_usd,
@@ -152,6 +168,10 @@ class DB:
         )
         self.conn.commit()
 
+    def set_position_stale(self, pos_id: int, since: Optional[datetime]):
+        self.conn.execute("UPDATE positions SET stale_since=? WHERE id=?", (_iso(since), pos_id))
+        self.conn.commit()
+
     def close_position(self, pos: Position, exit_price: float, pnl_usd: float, reason: str):
         self.conn.execute(
             """UPDATE positions SET status='closed', closed_at=?, exit_price_usd=?, pnl_usd=?, close_reason=?,
@@ -166,7 +186,8 @@ class DB:
             entry_price_usd=r["entry_price_usd"] or 0.0, qty=r["qty"] or 0.0, orig_qty=r["orig_qty"] or 0.0,
             decimals=r["decimals"] or 6, cost_usd=r["cost_usd"] or 0.0, cost_sol=r["cost_sol"] or 0.0,
             opened_at=_parse_iso(r["opened_at"]), high_water_usd=r["high_water_usd"] or 0.0,
-            entry_liquidity_usd=r["entry_liquidity_usd"] or 0.0, tp1_done=bool(r["tp1_done"]), tp2_done=bool(r["tp2_done"]),
+            entry_liquidity_usd=r["entry_liquidity_usd"] or 0.0, stale_since=_parse_iso(r["stale_since"]),
+            tp1_done=bool(r["tp1_done"]), tp2_done=bool(r["tp2_done"]),
             status=r["status"], closed_at=_parse_iso(r["closed_at"]), exit_price_usd=r["exit_price_usd"],
             pnl_usd=r["pnl_usd"], close_reason=r["close_reason"] or "",
         )
@@ -189,6 +210,52 @@ class DB:
             (mode, day_iso_prefix + "%"),
         ).fetchall()
         return sum(r["pnl_usd"] or 0.0 for r in rows)
+
+    # ---- gate entry (kuota harian + loss beruntun) ----
+    def entries_today(self, mode: str, day_iso_prefix: str) -> int:
+        row = self.conn.execute(
+            "SELECT COUNT(*) c FROM trades WHERE side='BUY' AND mode=? AND ts LIKE ?",
+            (mode, day_iso_prefix + "%"),
+        ).fetchone()
+        return int(row["c"] or 0)
+
+    def consecutive_losses_today(self, mode: str, day_iso_prefix: str) -> int:
+        """Jumlah posisi rugi berturut-turut (urut tutup terbaru) di hari yang sama."""
+        rows = self.conn.execute(
+            "SELECT pnl_usd FROM positions WHERE status='closed' AND mode=? AND closed_at LIKE ? "
+            "ORDER BY closed_at DESC, id DESC",
+            (mode, day_iso_prefix + "%"),
+        ).fetchall()
+        n = 0
+        for r in rows:
+            if (r["pnl_usd"] or 0.0) < 0:
+                n += 1
+            else:
+                break
+        return n
+
+    # ---- cooldown mint setelah stop ----
+    def set_cooldown(self, mode: str, mint: str, until: datetime, reason: str = ""):
+        self.conn.execute(
+            "INSERT INTO mint_cooldowns(mint,mode,until_ts,reason) VALUES(?,?,?,?) "
+            "ON CONFLICT(mint,mode) DO UPDATE SET until_ts=excluded.until_ts, reason=excluded.reason",
+            (mint, mode, _iso(until), reason),
+        )
+        self.conn.commit()
+
+    def cooldown_until(self, mode: str, mint: str) -> Optional[datetime]:
+        row = self.conn.execute(
+            "SELECT until_ts FROM mint_cooldowns WHERE mint=? AND mode=?", (mint, mode)
+        ).fetchone()
+        return _parse_iso(row["until_ts"]) if row else None
+
+    def in_cooldown(self, mode: str, mint: str) -> bool:
+        until = self.cooldown_until(mode, mint)
+        return bool(until and until > datetime.now(timezone.utc))
+
+    def clear_cooldown(self, mode: str, mint: str):
+        self.conn.execute("DELETE FROM mint_cooldowns WHERE mint=? AND mode=?", (mint, mode))
+        self.conn.commit()
 
     def stats(self, mode: str) -> dict[str, Any]:
         closed = self.conn.execute("SELECT pnl_usd FROM positions WHERE status='closed' AND mode=?", (mode,)).fetchall()

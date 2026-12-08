@@ -6,7 +6,7 @@ from typing import Any, Optional
 
 import httpx
 
-from ..models import SOL_MINT
+from ..models import SOL_MINT, TOKEN_2022_PROGRAM, TOKEN_PROGRAM
 
 log = logging.getLogger("bazooka.rpc")
 
@@ -49,6 +49,29 @@ class Rpc:
             total_raw += int(ta.get("amount", "0"))
             decimals = int(ta.get("decimals", decimals))
         return total_raw, decimals
+
+    def get_token_balances(self, owner: str) -> dict[str, tuple[int, int]]:
+        """Semua token account non-zero milik owner: mint → (raw_amount, decimals).
+
+        Dipakai rekonsiliasi saat start mode live. Token-2022 ikut dicek.
+        """
+        out: dict[str, tuple[int, int]] = {}
+        for program in (TOKEN_PROGRAM, TOKEN_2022_PROGRAM):
+            res = self.call(
+                "getTokenAccountsByOwner",
+                [owner, {"programId": program}, {"encoding": "jsonParsed", "commitment": "confirmed"}],
+            )
+            for acc in (res or {}).get("value", []):
+                info = acc.get("account", {}).get("data", {}).get("parsed", {}).get("info", {})
+                mint = info.get("mint")
+                if not mint:
+                    continue
+                ta = info.get("tokenAmount", {})
+                raw = int(ta.get("amount", "0"))
+                decimals = int(ta.get("decimals", 0))
+                prev, _ = out.get(mint, (0, decimals))
+                out[mint] = (prev + raw, decimals)
+        return {m: v for m, v in out.items() if v[0] > 0}
 
     # ---- sending ----
     def send_transaction(self, signed_b64: str, max_retries: int = 3) -> str:

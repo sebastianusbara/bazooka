@@ -1,0 +1,66 @@
+12:47:05 INFO bazooka.engine: Bazooka jalan mode=paper. Kill switch: bikin file /Users/karinaastriandhita/Documents/Default Project/bazooka/STOP untuk stop.
+12:47:07 INFO bazooka.engine: [SKIP] SATINU score=31 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $1,682 < $5,000 | [min_liquidity] likuiditas $10 < $1,000
+12:47:09 INFO bazooka.engine: [SKIP] ELON score=13 [min_mcap] mcap $3,393 < $5,000 | [top10_concentration] top10 100.0% > 25.0% | [min_holders] holders 1 < 50
+12:47:11 INFO bazooka.engine: [SKIP] ELONSAN score=18 [min_mcap] mcap $4,836 < $5,000 | [top10_concentration] top10 25.7% > 25.0% | [min_holders] holders 15 < 50
+12:47:16 INFO bazooka.engine: [SKIP] ELON-SAN score=10 [min_mcap] mcap $3,079 < $5,000 | [top10_concentration] top10 100.0% > 25.0% | [min_holders] holders 1 < 50
+12:47:18 INFO bazooka.engine: [SKIP] ELONSAN score=19 [min_mcap] mcap $3,113 < $5,000 | [min_holders] holders 2 < 50 | [dev_history] dev sudah bikin 8438 token (> 10)
+12:47:19 INFO bazooka.engine: [SKIP] ELONSAN score=12 [min_mcap] mcap $3,063 < $5,000 | [min_holders] holders 1 < 50 | [dev_history] dev sudah bikin 4062 token (> 10)
+12:47:21 INFO bazooka.engine: [SKIP] Ötzi score=25 [min_mcap] mcap $2,435 < $5,000 | [min_holders] holders 18 < 50 | [dev_history] dev sudah bikin 152 token (> 10)
+12:47:23 INFO bazooka.engine: [SKIP] ELON-SAN score=20 [min_mcap] mcap $4,221 < $5,000 | [min_holders] holders 12 < 50 | [dev_history] dev sudah bikin 4225 token (> 10)
+12:47:26 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=6LNsjYYAtTn3X6TVa7GDDQPS9oUyzwQ1jXSVAp5Npump&outputMint=So11111111111111111111111111111111111111112&amount=172322345082&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:47:26 INFO bazooka.engine: [SKIP] GITLER score=19 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $3,428 < $5,000 | [top10_concentration] top10 51.9% > 25.0%
+12:47:27 INFO bazooka.engine: [SKIP] GT$$$$$AA score=11 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $55 < $5,000 | [min_liquidity] likuiditas $108 < $1,000
+12:47:27 INFO bazooka.engine: loop: {'scanned': 10, 'bought': 0, 'sold': 0, 'kill_switch': False}
+12:47:48 INFO bazooka.engine: exit-loop: {'scanned': 0, 'bought': 0, 'sold': 0, 'kill_switch': False} (scan berikutnya ~39s)
+12:48:08 INFO bazooka.engine: exit-loop: {'scanned': 0, 'bought': 0, 'sold': 0, 'kill_switch': False} (scan berikutnya ~19s)
+12:48:30 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=3nng1fZALCELkSSCJHGkuT3FTX3AfAB1zLDYbEdypump&outputMint=So11111111111111111111111111111111111111112&amount=485215680413&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:48:30 INFO bazooka.engine: [SKIP] WHATSUP score=13 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $1,816 < $5,000 | [min_liquidity] likuiditas $0 < $1,000
+12:48:32 INFO bazooka.engine: [SKIP] Panda score=23 [min_mcap] mcap $1,753 < $5,000 | [min_holders] holders 2 < 50 | [dev_history] dev sudah bikin 71 token (> 10)
+12:48:36 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=78xyoFk7f7acDuXhCa7kdKXPvHoUq4mYTyd9NzXupump&outputMint=So11111111111111111111111111111111111111112&amount=288739211182&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:48:36 INFO bazooka.engine: [SKIP] suit score=9 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $2,046 < $5,000 | [top10_concentration] top10 51.2% > 25.0%
+12:48:39 INFO bazooka.engine: [SKIP] WHATUP score=22 [not_mayhem_mode] pump.fun Mayhem Mode | [top10_concentration] top10 54.9% > 25.0% | [min_holders] holders 5 < 50
+12:48:41 INFO bazooka.engine: [SKIP] BTC score=21 [min_mcap] mcap $3,451 < $5,000 | [min_holders] holders 4 < 50 | [organic_score] organic 0 < 20
+12:48:42 INFO bazooka.engine: [SKIP] SWEEN score=16 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $2,461 < $5,000 | [top10_concentration] top10 53.6% > 25.0%
+12:48:44 INFO bazooka.engine: [SKIP] PANTOA score=29 [min_mcap] mcap $1,793 < $5,000 | [min_holders] holders 4 < 50 | [organic_score] organic 0 < 20
+12:48:45 INFO bazooka.engine: [SKIP] att score=6 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $422 < $5,000 | [top10_concentration] top10 50.1% > 25.0%
+12:48:49 INFO bazooka.engine: [SKIP] Panda score=21 [min_mcap] mcap $1,679 < $5,000 | [min_holders] holders 4 < 50 | [dev_history] dev sudah bikin 17780 token (> 10)
+12:48:52 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=CBUQcoU7d48Rv7XBqosqMpxfftQR5aEQtTGy2EqZpump&outputMint=So11111111111111111111111111111111111111112&amount=359228745216&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:48:52 INFO bazooka.engine: [SKIP] GrenCAT score=17 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $1,655 < $5,000 | [top10_concentration] top10 50.0% > 25.0%
+12:48:52 INFO bazooka.engine: loop: {'scanned': 10, 'bought': 0, 'sold': 0, 'kill_switch': False}
+12:49:12 INFO bazooka.engine: exit-loop: {'scanned': 0, 'bought': 0, 'sold': 0, 'kill_switch': False} (scan berikutnya ~39s)
+12:49:32 INFO bazooka.engine: exit-loop: {'scanned': 0, 'bought': 0, 'sold': 0, 'kill_switch': False} (scan berikutnya ~19s)
+12:49:54 INFO bazooka.engine: [SKIP] GT$$$$$AA score=27 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $2,166 < $5,000 | [top10_concentration] data konsentrasi tidak tersedia
+12:49:56 INFO bazooka.engine: [SKIP] MCH score=5 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $670 < $5,000 | [min_liquidity] likuiditas $829 < $1,000
+12:49:58 INFO bazooka.engine: [SKIP] NVIDIA score=27 [min_mcap] mcap $3,012 < $5,000 | [top10_concentration] top10 99.9% > 25.0% | [min_holders] holders 13 < 50
+12:50:03 INFO bazooka.engine: [SKIP] Panda score=19 [min_mcap] mcap $2,102 < $5,000 | [min_holders] holders 9 < 50 | [dev_history] dev sudah bikin 8970 token (> 10)
+12:50:05 INFO bazooka.engine: [SKIP] Panda score=19 [min_mcap] mcap $1,736 < $5,000 | [min_holders] holders 2 < 50 | [dev_history] dev sudah bikin 637 token (> 10)
+12:50:07 INFO bazooka.engine: [SKIP] LaMisery score=14 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $365 < $5,000 | [top10_concentration] top10 50.1% > 25.0%
+12:50:08 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=54B4yq7DiPoGGDYYEjUQ2zSyqEW4mcUEp9G54udzpump&outputMint=So11111111111111111111111111111111111111112&amount=690101395223&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:50:08 INFO bazooka.engine: [SKIP] GrenCAT score=11 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $856 < $5,000 | [min_liquidity] likuiditas $920 < $1,000
+12:50:10 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=So11111111111111111111111111111111111111112&outputMint=7zSbM8KK8YYLFnTs4tCfjyv9A9r7YgodY3pMgdutpump&amount=10000000&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:50:10 INFO bazooka.engine: [SKIP] S-mas score=28 [min_mcap] mcap $865 < $5,000 | [min_liquidity] likuiditas $928 < $1,000 | [top10_concentration] top10 100.0% > 25.0%
+12:50:13 INFO bazooka.engine: [SKIP] GLOOB score=8 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $716 < $5,000 | [min_liquidity] likuiditas $833 < $1,000
+12:50:15 INFO bazooka.engine: [SKIP] Panda score=25 [min_mcap] mcap $1,689 < $5,000 | [top10_concentration] top10 100.0% > 25.0% | [min_holders] holders 2 < 50
+12:50:15 INFO bazooka.engine: loop: {'scanned': 10, 'bought': 0, 'sold': 0, 'kill_switch': False}
+12:50:17 INFO bazooka.engine: dihentikan (Ctrl-C).
+PAPER TEST — data real, saldo virtual, TANPA transaksi on-chain
+  mode      : paper (dipaksa; tidak mungkin live dari command ini)
+  saldo     : 1.0000 SOL
+  durasi    : 60.0 menit
+  db sesi   : /Users/karinaastriandhita/Documents/Default Project/bazooka/data/paper-20261208-054705.db
+  stop file : /Users/karinaastriandhita/Documents/Default Project/bazooka/STOP
+
+=== HASIL PAPER TEST ===
+cash            : 1.000000 SOL
+nilai posisi    : $0.00
+equity          : 59.92 USD (~1.000000 SOL)
+evaluasi        : 30 mint
+trade           : 0 BUY / 0 SELL
+posisi tertutup : 0 (win rate -, pnl $0.00)
+Catatan: paper memakai harga real, tetapi eksekusi & fee disimulasikan. Hasil 1 jam tidak membuktikan profitabilitas.

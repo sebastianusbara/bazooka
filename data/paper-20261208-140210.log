@@ -1,0 +1,18 @@
+14:02:10 INFO bazooka.engine: Bazooka jalan mode=paper. Kill switch: bikin file /Users/karinaastriandhita/Documents/Default Project/bazooka/STOP untuk stop.
+14:02:13 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=4P6oegXsKS2AVgA64UDNPZ1hexoKYxefetYZcoxepump&outputMint=So11111111111111111111111111111111111111112&amount=605435398352&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+14:02:13 INFO bazooka.engine: [SKIP] mayhem score=9 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $836 < $5,000 | [min_liquidity] likuiditas $889 < $1,000
+14:02:15 INFO bazooka.engine: [SKIP] Tom score=20 [min_mcap] mcap $2,270 < $5,000
+14:02:16 INFO bazooka.engine: [SKIP] GT$$$$$AA score=25 [not_mayhem_mode] pump.fun Mayhem Mode | [top10_concentration] top10 51.2% > 35.0% | [min_holders] holders 3 < 10
+14:02:21 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=Dn9yoAzZoJQ79NhmZX1tnAD1oypofCc9eCVjD39gpump&outputMint=So11111111111111111111111111111111111111112&amount=1116052801121&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+14:02:21 INFO bazooka.engine: [SKIP] SXSN score=12 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $533 < $5,000 | [min_liquidity] likuiditas $573 < $1,000
+14:02:23 INFO bazooka.engine: [SKIP] Even score=18 [min_mcap] mcap $1,674 < $5,000 | [top10_concentration] top10 43.7% > 35.0% | [min_holders] holders 1 < 10
+14:02:26 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=DdxguDuDKfMaiWHmAPJxDcbtpPHoNhuxt1ttrCthpump&outputMint=So11111111111111111111111111111111111111112&amount=402951385163&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+14:02:26 INFO bazooka.engine: [SKIP] mayhem score=16 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $1,468 < $5,000 | [top10_concentration] top10 51.4% > 35.0%
+14:02:28 INFO bazooka.engine: [SKIP] GRINCH score=20 [min_mcap] mcap $2,026 < $5,000 | [min_holders] holders 7 < 10
+14:02:29 INFO bazooka.engine: [SKIP] MAYHEM score=13 [min_mcap] mcap $1,686 < $5,000 | [top10_concentration] top10 100.0% > 35.0% | [min_holders] holders 1 < 10
+14:02:31 INFO bazooka.engine: [SKIP] SHITPEPE score=20 [not_mayhem_mode] pump.fun Mayhem Mode | [top10_concentration] top10 50.3% > 35.0% | [min_holders] holders 4 < 10
+14:02:33 INFO bazooka.engine: [SKIP] PULI score=26 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $1,693 < $5,000 | [top10_concentration] top10 50.3% > 35.0%
+14:02:33 INFO bazooka.engine: loop: {'scanned': 10, 'bought': 0, 'sold': 0, 'kill_switch': False}

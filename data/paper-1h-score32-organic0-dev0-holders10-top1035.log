@@ -1,0 +1,86 @@
+12:59:31 INFO bazooka.engine: Bazooka jalan mode=paper. Kill switch: bikin file /Users/karinaastriandhita/Documents/Default Project/bazooka/STOP untuk stop.
+12:59:34 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=CCjdsv5CkQeKD7iirrPxSdZuopCrmQPGhHBNcGUopump&outputMint=So11111111111111111111111111111111111111112&amount=326227861766&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:59:34 INFO bazooka.engine: [SKIP] WHATUP score=15 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $1,994 < $5,000 | [top10_concentration] top10 100.6% > 35.0%
+12:59:35 INFO bazooka.engine: [SKIP] LIANG score=20 [min_mcap] mcap $3,309 < $5,000 | [min_liquidity] likuiditas $263 < $1,000 | [top10_concentration] top10 100.0% > 35.0%
+12:59:37 INFO bazooka.engine: [SKIP] wApe score=21 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $3,048 < $5,000 | [top10_concentration] top10 50.6% > 35.0%
+12:59:42 INFO bazooka.engine: [SKIP] HLRE score=26 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $2,039 < $5,000 | [top10_concentration] top10 50.1% > 35.0%
+12:59:44 INFO bazooka.engine: [SKIP] Panda score=33 [min_mcap] mcap $1,686 < $5,000 | [min_holders] holders 2 < 10
+12:59:46 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=2gD9yww1shc1Lt3btrpjdNbrdgsgv7Sdfy9iqFSMpump&outputMint=So11111111111111111111111111111111111111112&amount=577340019890&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:59:46 INFO bazooka.engine: [SKIP] ch score=7 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $1,025 < $5,000 | [top10_concentration] top10 50.0% > 35.0%
+12:59:48 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=5QUmSVqgaU4scjqfuq9fHSaq9oLZc9yjboXKTEG3pump&outputMint=So11111111111111111111111111111111111111112&amount=3978750680869&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:59:48 INFO bazooka.engine: [SKIP] BROTHA score=5 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $152 < $5,000 | [min_liquidity] likuiditas $166 < $1,000
+12:59:49 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=s47xfCt5Z7JhgQdmMrw2rj43JjjLx45VwoRriQ6pump&outputMint=So11111111111111111111111111111111111111112&amount=285025534032&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:59:49 INFO bazooka.engine: [SKIP] zazu score=16 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $2,084 < $5,000 | [top10_concentration] top10 52.6% > 35.0%
+12:59:52 INFO bazooka.engine: [SKIP] GOLDSOL score=40 [min_mcap] mcap $1,851 < $5,000 | [min_holders] holders 7 < 10
+12:59:54 INFO bazooka.engine: [SKIP] NUT score=9 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $889 < $5,000 | [min_liquidity] likuiditas $956 < $1,000
+12:59:54 INFO bazooka.engine: loop: {'scanned': 10, 'bought': 0, 'sold': 0, 'kill_switch': False}
+13:00:15 INFO bazooka.engine: exit-loop: {'scanned': 0, 'bought': 0, 'sold': 0, 'kill_switch': False} (scan berikutnya ~39s)
+13:00:35 INFO bazooka.engine: exit-loop: {'scanned': 0, 'bought': 0, 'sold': 0, 'kill_switch': False} (scan berikutnya ~19s)
+13:00:57 INFO bazooka.engine: [SKIP] sol score=20 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] market cap tidak diketahui | [min_liquidity] likuiditas $9 < $1,000
+13:03:28 WARNING bazooka.helius: helius getAsset error: [Errno 54] Connection reset by peer
+13:03:29 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=D8QhtxUKerd8SuhyjN9sHiBqHfVw5q6Bmd3qk6Jupump&outputMint=So11111111111111111111111111111111111111112&amount=3106709438610&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+13:03:29 INFO bazooka.engine: [SKIP] RAID score=17 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $373 < $5,000 | [top10_concentration] top10 50.3% > 35.0%
+13:03:30 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=EVMGUc11SScnurZE1RmEkQWYrB16Nu3g5qp5T9r5pump&outputMint=So11111111111111111111111111111111111111112&amount=645141725522&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+13:03:30 INFO bazooka.engine: [SKIP] WHATUP score=7 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $917 < $5,000 | [top10_concentration] top10 45.2% > 35.0%
+13:23:24 WARNING bazooka.rugcheck: rugcheck error: [Errno 8] nodename nor servname provided, or not known
+13:23:25 WARNING bazooka.helius: helius getAsset error: [Errno 8] nodename nor servname provided, or not known
+13:40:18 WARNING bazooka.jupiter: jupiter quote error: [Errno 8] nodename nor servname provided, or not known
+13:40:18 INFO bazooka.engine: [SKIP] SPARK score=41 [min_mcap] mcap $3,864 < $5,000 | [roundtrip_sellable] tidak bisa simulasi jual balik (honeypot risk)
+13:58:11 WARNING bazooka.dexscreener: dexscreener error: [Errno 8] nodename nor servname provided, or not known
+13:58:11 WARNING bazooka.rugcheck: rugcheck error: [Errno 8] nodename nor servname provided, or not known
+13:58:12 WARNING bazooka.jupiter: jupiter search error: [Errno 8] nodename nor servname provided, or not known
+13:58:12 WARNING bazooka.helius: helius getAsset error: [Errno 8] nodename nor servname provided, or not known
+13:59:59 WARNING bazooka.jupiter: jupiter quote error: [Errno 8] nodename nor servname provided, or not known
+13:59:59 INFO bazooka.engine: [SKIP] 9ESKL4CkHPvN6rrLqdnPXGhreyzYVYqAkMNNvcJPpump score=32 [mint_authority_known] authority tidak terverifikasi (tidak ada sumber data) | [min_mcap] market cap tidak diketahui | [min_liquidity] likuiditas $0 < $1,000
+14:00:06 WARNING bazooka.dexscreener: dexscreener error: [Errno 8] nodename nor servname provided, or not known
+14:00:06 WARNING bazooka.rugcheck: rugcheck error: [Errno 8] nodename nor servname provided, or not known
+14:00:06 WARNING bazooka.jupiter: jupiter search error: [Errno 8] nodename nor servname provided, or not known
+14:00:06 WARNING bazooka.helius: helius getAsset error: [Errno 8] nodename nor servname provided, or not known
+14:00:14 WARNING bazooka.jupiter: jupiter quote error: [Errno 8] nodename nor servname provided, or not known
+14:00:14 INFO bazooka.engine: [SKIP] HrxVrJfsDjFXswtBjc8kY1YTxLrgG7JumuwiVayLpump score=32 [mint_authority_known] authority tidak terverifikasi (tidak ada sumber data) | [min_mcap] market cap tidak diketahui | [min_liquidity] likuiditas $0 < $1,000
+14:00:21 WARNING bazooka.rugcheck: rugcheck error: [Errno 8] nodename nor servname provided, or not known
+14:00:21 WARNING bazooka.dexscreener: dexscreener error: [Errno 8] nodename nor servname provided, or not known
+14:00:21 WARNING bazooka.jupiter: jupiter search error: [Errno 8] nodename nor servname provided, or not known
+14:00:21 WARNING bazooka.helius: helius getAsset error: [Errno 8] nodename nor servname provided, or not known
+14:00:30 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=7eFqHjyhKViQQv6RFCsKqs5abx6jDix1h9eeAnDDpump&outputMint=So11111111111111111111111111111111111111112&amount=897345024342&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+14:00:30 INFO bazooka.engine: [SKIP] 7eFqHjyhKViQQv6RFCsKqs5abx6jDix1h9eeAnDDpump score=32 [mint_authority_known] authority tidak terverifikasi (tidak ada sumber data) | [min_mcap] market cap tidak diketahui | [min_liquidity] likuiditas $0 < $1,000
+14:00:35 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=CJyrU2BjeioEenHU5PW1jGjxDtmzcuzwySNTbe12pump&outputMint=So11111111111111111111111111111111111111112&amount=14241464117159&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+14:00:35 INFO bazooka.engine: [SKIP] NAPOLEON score=13 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $44 < $5,000 | [min_liquidity] likuiditas $43 < $1,000
+14:00:37 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=7WWoY9qUsDKhCCboqhDQFnfi2UFvFYM9fEVAQucPpump&outputMint=So11111111111111111111111111111111111111112&amount=931119031904&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+14:00:37 INFO bazooka.engine: [SKIP] zazu score=13 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $656 < $5,000 | [min_liquidity] likuiditas $695 < $1,000
+14:00:38 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=8yosrbSrfF31t91gYAZjJ2AtPyDfLVwSznpX2Yeipump&outputMint=So11111111111111111111111111111111111111112&amount=17160339496089&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+14:00:38 INFO bazooka.engine: [SKIP] GT$$$$$AA score=15 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $34 < $5,000 | [min_liquidity] likuiditas $39 < $1,000
+14:00:38 INFO bazooka.engine: loop: {'scanned': 10, 'bought': 0, 'sold': 0, 'kill_switch': False}
+14:00:59 INFO bazooka.engine: exit-loop: {'scanned': 0, 'bought': 0, 'sold': 0, 'kill_switch': False} (scan berikutnya ~39s)
+14:01:19 INFO bazooka.engine: exit-loop: {'scanned': 0, 'bought': 0, 'sold': 0, 'kill_switch': False} (scan berikutnya ~19s)
+14:01:41 INFO bazooka.engine: [SKIP] GT$$$$$AA score=20 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $1,688 < $5,000 | [min_liquidity] likuiditas $17 < $1,000
+14:01:43 INFO bazooka.engine: [SKIP] TIME score=18 [top10_concentration] top10 91.7% > 35.0%
+14:01:44 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=8WDF68nbbeHwWZ4KEGH4DMVfCLfpXEva8UisdZDApump&outputMint=So11111111111111111111111111111111111111112&amount=232324717147&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+14:01:44 INFO bazooka.engine: [SKIP] mayhem score=20 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $2,610 < $5,000 | [top10_concentration] top10 51.7% > 35.0%
+14:01:50 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=4Yn1tumUzgXhxweBncWfw1MPHQ6oQ9sYxYXh6huxpump&outputMint=So11111111111111111111111111111111111111112&amount=658886169702&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+14:01:50 INFO bazooka.engine: [SKIP] MAYHEM score=10 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $898 < $5,000 | [min_liquidity] likuiditas $967 < $1,000
+14:01:52 INFO bazooka.engine: [SKIP] NOMONEY score=20 [min_mcap] mcap $1,676 < $5,000 | [top10_concentration] top10 100.0% > 35.0% | [min_holders] holders 2 < 10
+14:01:53 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=3pozCgyP6o5qfzHqGZHSpYw54Bx5zrmB9ifF3KYjpump&outputMint=So11111111111111111111111111111111111111112&amount=254373599593&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+14:01:53 INFO bazooka.engine: [SKIP] mayhem score=19 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $2,377 < $5,000 | [top10_concentration] top10 100.0% > 35.0%
+14:01:55 INFO bazooka.engine: [SKIP] Ging score=15 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $1,039 < $5,000 | [top10_concentration] top10 51.2% > 35.0%
+14:01:56 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=BMfMJyACz59K4iinAAAXeazNhZU2HMVuXXTdbKoxpump&outputMint=So11111111111111111111111111111111111111112&amount=414799986606&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+14:01:56 INFO bazooka.engine: [SKIP] MAYHEM score=14 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $1,427 < $5,000 | [top10_concentration] top10 50.0% > 35.0%
+14:02:00 INFO bazooka.engine: [SKIP] MGOAT score=13 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $210 < $5,000 | [min_liquidity] likuiditas $295 < $1,000
+14:02:02 INFO bazooka.engine: [SKIP] ALMCOIN score=21 [min_liquidity] likuiditas $685 < $1,000 | [top10_concentration] top10 100.0% > 35.0% | [min_holders] holders 1 < 10
+14:02:02 INFO bazooka.engine: loop: {'scanned': 10, 'bought': 0, 'sold': 0, 'kill_switch': False}
+14:02:23 INFO bazooka.engine: exit-loop: {'scanned': 0, 'bought': 0, 'sold': 0, 'kill_switch': False} (scan berikutnya ~39s)
+14:02:43 INFO bazooka.engine: exit-loop: {'scanned': 0, 'bought': 0, 'sold': 0, 'kill_switch': False} (scan berikutnya ~19s)

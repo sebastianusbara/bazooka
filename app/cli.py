@@ -3,10 +3,13 @@ from __future__ import annotations
 import argparse
 import json
 import logging
+import os
 import sys
+from pathlib import Path
 
 from .config import ROOT, load_config
 from .engine import Engine
+from .models import utcnow
 
 logging.basicConfig(
     level=logging.INFO,
@@ -59,6 +62,10 @@ def cmd_run(args) -> int:
     cfg = load_config(args.config)
     if args.live:
         cfg.mode = "live"
+    if cfg.mode == "live" and cfg.live_armed() and not cfg.private_key:
+        print("BAZOOKA_PRIVATE_KEY belum diset → live tidak bisa jalan. Mode paper tetap aman.",
+              file=sys.stderr)
+        return 2
     eng = Engine(cfg)
     try:
         if args.live and not cfg.live_armed():
@@ -78,10 +85,85 @@ def cmd_run(args) -> int:
             print(json.dumps(s, ensure_ascii=False))
             eng.db.close()
             return 0
-        eng.run_forever()
+        eng.run_forever(use_llm=not args.no_llm)
         return 0
     finally:
         pass
+
+
+def _print_paper_summary(eng: Engine) -> None:
+    """Ringkasan akhir sesi paper (dibaca dari DB sesi, bukan dari harga entry)."""
+    mode = "paper"
+    cash_sol = eng.wallet_sol()
+    prices, sol_price = eng._load_prices()
+    open_positions = eng.db.open_positions(mode)
+    open_value_usd = 0.0
+    for p in open_positions:
+        price = float((prices.get(p.mint) or {}).get("usdPrice") or 0.0) or p.entry_price_usd
+        open_value_usd += p.qty * price
+    equity_usd = cash_sol * sol_price + open_value_usd
+    stats = eng.db.stats(mode)
+    buys = eng.db.conn.execute(
+        "SELECT COUNT(*) c FROM trades WHERE side='BUY' AND mode=?", (mode,)
+    ).fetchone()["c"]
+    sells = eng.db.conn.execute(
+        "SELECT COUNT(*) c FROM trades WHERE side='SELL' AND mode=?", (mode,)
+    ).fetchone()["c"]
+    decisions = eng.db.conn.execute("SELECT COUNT(*) c FROM decisions").fetchone()["c"]
+
+    print("\n=== HASIL PAPER TEST ===")
+    print(f"cash            : {cash_sol:.6f} SOL")
+    print(f"nilai posisi    : ${open_value_usd:,.2f}")
+    print(f"equity          : {equity_usd:,.2f} USD (~{equity_usd / sol_price:.6f} SOL)" if sol_price > 0
+          else f"equity          : ${equity_usd:,.2f}")
+    print(f"evaluasi        : {decisions} mint")
+    print(f"trade           : {buys} BUY / {sells} SELL")
+    win_rate = f"{stats['win_rate']}%" if stats["win_rate"] is not None else "-"
+    print(f"posisi tertutup : {stats['closed_positions']} (win rate {win_rate}, "
+          f"pnl ${stats['total_pnl_usd']:,.2f})")
+    if open_positions:
+        print("posisi terbuka:")
+        for p in open_positions:
+            price = float((prices.get(p.mint) or {}).get("usdPrice") or 0.0) or p.entry_price_usd
+            upnl = p.qty * price - p.cost_usd
+            print(f"  {p.symbol or '?':12s} {p.mint} qty={p.qty:.2f} "
+                  f"entry=${p.entry_price_usd:.8f} now=${price:.8f} upnl=${upnl:,.2f}")
+    print("Catatan: paper memakai harga real, tetapi eksekusi & fee disimulasikan. "
+          "Hasil 1 jam tidak membuktikan profitabilitas.")
+
+
+def cmd_paper(args) -> int:
+    """Paper trading dengan data real + saldo virtual, berhenti otomatis.
+
+    Mode paper dipaksa di sini: command ini tidak boleh menjadi live walau
+    config/env kebetulan diset live. DB sesi dipisah supaya saldo virtual
+    selalu mulai bersih dan tidak mencampur state paper 24/7.
+    """
+    cfg = load_config(args.config)
+    cfg.mode = "paper"
+    cfg.paper_start_sol = max(0.0, float(args.sol))
+    if args.db:
+        cfg.db_path = args.db
+    else:
+        stamp = utcnow().strftime("%Y%m%d-%H%M%S")
+        cfg.db_path = f"data/paper-{stamp}.db"
+    minutes = max(0.1, float(args.minutes))
+    eng = Engine(cfg)
+    try:
+        print("PAPER TEST — data real, saldo virtual, TANPA transaksi on-chain")
+        print(f"  mode      : paper (dipaksa; tidak mungkin live dari command ini)")
+        print(f"  saldo     : {cfg.paper_start_sol:.4f} SOL")
+        print(f"  durasi    : {minutes:.1f} menit")
+        print(f"  db sesi   : {cfg.db_full_path()}")
+        print(f"  stop file : {cfg.kill_switch_path()}")
+        if eng.kill_switch_active():
+            print("  PERINGATAN: STOP aktif → loop tidak akan trading.", file=sys.stderr)
+        eng.run_forever(use_llm=not args.no_llm, duration_seconds=minutes * 60,
+                        close_db=False)
+        _print_paper_summary(eng)
+        return 0
+    finally:
+        eng.db.close()
 
 
 def _mask_url(url: str) -> str:
@@ -128,9 +210,15 @@ def cmd_report(args) -> int:
         stats = eng.db.stats(mode)
         cash = eng.wallet_sol()
         sol_price = eng.sol_price_usd()
+        today = utcnow().strftime("%Y-%m-%d")
+        entries = eng.db.entries_today(mode, today)
+        quota = eng.cfg.risk.max_entries_per_day
+        streak = eng.db.consecutive_losses_today(mode, today)
         print(f"mode: {mode}")
         print(f"cash: {cash:.6f} SOL (~${cash * sol_price:,.2f})")
         print(f"SOL price: ${sol_price:,.2f}")
+        print(f"entry hari ini: {entries}/{quota if quota > 0 else '∞'}")
+        print(f"loss beruntun hari ini: {streak}/{eng.cfg.risk.max_consecutive_losses or '∞'}")
         print(json.dumps(stats, ensure_ascii=False, indent=2))
         return 0
     finally:
@@ -369,6 +457,32 @@ def cmd_micro_scan(args) -> int:
     return 0
 
 
+def cmd_live(args) -> int:
+    """Start live mainnet lewat scripts/run-live.sh (preflight + gate).
+
+    Subcommand ini sengaja hanya membungkus wrapper shell, supaya semua
+    pengecekan (key, RPC, saldo, STOP, size minimum) satu sumber kebenaran.
+    """
+    script = ROOT / "scripts" / "run-live.sh"
+    if not script.exists():
+        print(f"script live tidak ditemukan: {script}", file=sys.stderr)
+        return 2
+
+    cmd = ["/bin/bash", str(script), "--yes"]
+    if args.config:
+        cmd += ["--config", str(Path(args.config).expanduser().resolve())]
+    if args.check:
+        cmd.append("--check")
+    if args.tests:
+        cmd.append("--tests")
+    if args.skip_preflight:
+        cmd.append("--skip-preflight")
+
+    # exec supaya Ctrl-C/signal sampai ke loop live dan exit code diteruskan.
+    os.execv("/bin/bash", cmd)
+    return 0  # tidak tercapai
+
+
 def cmd_kill(args) -> int:
     cfg = load_config(args.config)
     p = cfg.kill_switch_path()
@@ -380,6 +494,29 @@ def cmd_kill(args) -> int:
         p.write_text("stop\n")
         print(f"kill switch ON → {p}")
     return 0
+
+
+def cmd_panic(args) -> int:
+    """Jual semua posisi mode aktif sekarang (emergency), tanpa cek kill switch."""
+    cfg = load_config(args.config)
+    if args.live:
+        cfg.mode = "live"
+    if cfg.mode == "live" and (not cfg.live_armed() or not cfg.private_key):
+        print(
+            "panic --live butuh mode live yang armed:\n"
+            f"  - env {cfg.live_confirm_env}=YES\n"
+            "  - BAZOOKA_PRIVATE_KEY diset\n"
+            "Kill switch dulu (app kill) supaya tidak ada dua proses menjual bersamaan.",
+            file=sys.stderr,
+        )
+        return 2
+    eng = Engine(cfg)
+    try:
+        n = eng.close_all(reason="manual_panic")
+        print(f"panic: {n} posisi ditutup (mode={eng.mode}).")
+        return 0
+    finally:
+        eng.db.close()
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -398,6 +535,13 @@ def build_parser() -> argparse.ArgumentParser:
     r.add_argument("--once", action="store_true", help="jalankan satu siklus saja")
     r.add_argument("--no-llm", action="store_true", help="matikan LLM analyst")
     r.set_defaults(func=cmd_run)
+
+    pp = sub.add_parser("paper", help="paper test data real + saldo virtual, durasi terbatas")
+    pp.add_argument("--minutes", type=float, default=60.0, help="durasi menit (default 60)")
+    pp.add_argument("--sol", type=float, default=1.0, help="saldo virtual SOL (default 1.0)")
+    pp.add_argument("--db", default=None, help="path DB sesi (default data/paper-<timestamp>.db)")
+    pp.add_argument("--no-llm", action="store_true", help="matikan LLM analyst")
+    pp.set_defaults(func=cmd_paper)
 
     w = sub.add_parser("wallet", help="info wallet + saldo")
     w.set_defaults(func=cmd_wallet)
@@ -467,9 +611,19 @@ def build_parser() -> argparse.ArgumentParser:
                     help="sembunyikan kandidat dengan edge < N (0=mati)")
     ms.set_defaults(func=cmd_micro_scan)
 
+    lv = sub.add_parser("live", help="start live mainnet via wrapper (preflight + gate)")
+    lv.add_argument("--check", action="store_true", help="preflight saja, TIDAK trading")
+    lv.add_argument("--tests", action="store_true", help="jalankan pytest offline sebelum start")
+    lv.add_argument("--skip-preflight", action="store_true", help="lewati cek wallet/RPC (tidak disarankan)")
+    lv.set_defaults(func=cmd_live)
+
     k = sub.add_parser("kill", help="nyalakan/matikan kill switch")
     k.add_argument("--off", action="store_true", help="matikan kill switch")
     k.set_defaults(func=cmd_kill)
+
+    pa = sub.add_parser("panic", help="EMERGENCY: jual semua posisi sekarang (bypass kill switch)")
+    pa.add_argument("--live", action="store_true", help="target posisi live (butuh BAZOOKA_LIVE=YES + key)")
+    pa.set_defaults(func=cmd_panic)
 
     return p
 

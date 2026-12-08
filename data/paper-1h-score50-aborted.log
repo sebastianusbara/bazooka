@@ -1,0 +1,11 @@
+12:46:23 INFO bazooka.engine: Bazooka jalan mode=paper. Kill switch: bikin file /Users/karinaastriandhita/Documents/Default Project/bazooka/STOP untuk stop.
+12:46:25 INFO bazooka.engine: [SKIP] CHIMP score=18 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $2,038 < $5,000 | [top10_concentration] top10 100.0% > 25.0%
+12:46:27 INFO bazooka.engine: [SKIP] Panda score=20 [min_mcap] mcap $4,429 < $5,000 | [top10_concentration] top10 36.7% > 25.0% | [dev_history] dev sudah bikin 17779 token (> 10)
+12:46:28 INFO bazooka.engine: [SKIP] treeusk score=22 [top10_concentration] top10 100.0% > 25.0% | [min_holders] holders 19 < 50 | [dev_history] dev sudah bikin 59 token (> 10)
+12:46:34 INFO bazooka.engine: [SKIP] MISHA score=10 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $919 < $5,000 | [top10_concentration] top10 50.2% > 25.0%
+12:46:36 INFO bazooka.engine: [SKIP] GT$$$$$AA score=9 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $287 < $5,000 | [min_liquidity] likuiditas $351 < $1,000
+12:46:37 WARNING bazooka.jupiter: jupiter quote error: Client error '400 Bad Request' for url 'https://lite-api.jup.ag/swap/v1/quote?inputMint=FZAMjKdQeodQBVPUHWQDpU7jJtPiyNAVyBXpCoWupump&outputMint=So11111111111111111111111111111111111111112&amount=863299636481&slippageBps=150&swapMode=ExactIn'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/400
+12:46:37 INFO bazooka.engine: [SKIP] WHATUP score=6 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $685 < $5,000 | [min_liquidity] likuiditas $754 < $1,000
+12:46:39 INFO bazooka.engine: [SKIP] LIANG score=15 [not_mayhem_mode] pump.fun Mayhem Mode | [min_mcap] mcap $457 < $5,000 | [min_liquidity] likuiditas $864 < $1,000
+12:46:39 INFO bazooka.engine: dihentikan (Ctrl-C).
